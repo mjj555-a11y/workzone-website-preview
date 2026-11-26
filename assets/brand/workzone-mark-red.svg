@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="150mm" height="160mm" viewBox="0 0 150 160">
+  <title>WORKZONE Red O Symbol</title>
+  <desc>Standalone red gradient O symbol traced from the original WORKZONE logo.</desc>
+  <defs>
+    <linearGradient id="workzoneRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DE0000"/>
+      <stop offset="52%" stop-color="#C00000"/>
+      <stop offset="100%" stop-color="#810403"/>
+    </linearGradient>
+  </defs>
+  <path d="M 9.768,79.056 A 64.936,70.019 10.992 1 0 139.639,79.056 A 64.936,70.019 10.992 1 0 9.768,79.056 Z M 40.022,79.377 A 35.174,45.594 0.483 1 0 110.369,79.377 A 35.174,45.594 0.483 1 0 40.022,79.377 Z" fill="url(#workzoneRed)" fill-rule="evenodd" clip-rule="nonzero"/>
+</svg>
