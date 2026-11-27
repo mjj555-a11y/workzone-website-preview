@@ -661,7 +661,7 @@ textarea {
   gap: 10px;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1320px) {
   .header-phone {
     display: none;
   }
