@@ -1,170 +1,93 @@
 [
   {
-    "title": "UAE Company Formation",
-    "category": "Core Service",
+    "title": "WORKZONE — UAE Company Formation & PRO Services",
+    "category": "Home",
+    "url": "/",
+    "excerpt": "Mainland and Free Zone company setup and personal PRO representation across the United Arab Emirates.",
+    "keywords": "uae business setup company formation pro services consultation dubai abu dhabi"
+  },
+  {
+    "title": "UAE Company Formation Overview (Mainland & Free Zone)",
+    "category": "Company Formation",
     "url": "/company-formation/",
-    "excerpt": "Mainland and Free Zone company formation guidance tailored to your UAE business activity and jurisdiction.",
-    "keywords": "business setup trade license incorporation mainland free zone channel partner uae start company"
+    "excerpt": "Compare UAE Mainland and Free Zone structures, licensing authorities, workspace options, and residency visas.",
+    "keywords": "company formation incorporation trade license jurisdiction comparison"
   },
   {
-    "title": "Mainland Company Formation",
+    "title": "UAE Mainland Company Setup",
     "category": "Company Formation",
-    "url": "/company-formation/mainland/",
-    "excerpt": "Establish a UAE Mainland company with activity review, trade name reservation, initial approval, MOA, and licensing support.",
-    "keywords": "mainland ded economic department trade license local market moa office lease"
+    "url": "/company-formation/#mainland",
+    "excerpt": "Operate directly across the UAE local market and internationally with Emirate economic department licensing.",
+    "keywords": "mainland ded det added llc sole establishment ejari tawtheeq local market"
   },
   {
-    "title": "Free Zone Company Formation",
+    "title": "UAE Free Zone Company Setup",
     "category": "Company Formation",
-    "url": "/company-formation/free-zone/",
-    "excerpt": "Channel partner of several UAE free zones. Activity-led guidance and Free Zone incorporation support.",
-    "keywords": "free zone freezone channel partner flexi desk license uae incorporation"
+    "url": "/company-formation/#free-zone",
+    "excerpt": "WORKZONE is an official channel partner of several UAE free zones, matching your activity to suitable zone options.",
+    "keywords": "free zone freezone channel partner flexi desk 100% ownership"
   },
   {
-    "title": "PRO & Government Services",
-    "category": "Core Service",
+    "title": "PRO & Government Services Overview",
+    "category": "PRO Services",
     "url": "/pro-government-services/",
-    "excerpt": "Your company’s personal representative in the UAE with more than 18 years of experience in PRO and government transactions.",
-    "keywords": "pro services government representative approvals renewals license renewal cancellations amendments visa cancellation immigration attestation mofa notarization power of attorney poa translation customs transport municipality postal"
+    "excerpt": "Authorized personal representation backed by 18+ years of UAE PRO experience.",
+    "keywords": "pro services government liaison personal representative follow up"
   },
   {
     "title": "Company Licensing & Lifecycle Transactions",
-    "category": "PRO & Government Services",
+    "category": "PRO Services",
     "url": "/pro-government-services/#company-licensing",
     "excerpt": "Administrative handling for ongoing commercial license and corporate registration requirements across the UAE.",
-    "keywords": "New company-related service applications and initial filings Trade license and establishment card renewals License amendments, activity updates, and partner or manager changes Company and license cancellations, subject to applicable authority clearances license renewal visa cancellation attestation mofa poa translation customs municipality transport pro"
+    "keywords": "New company-related service applications and initial filings Trade license and establishment card renewals License amendments, activity updates, and partner or manager changes Company and license cancellations, subject to applicable authority clearances"
   },
   {
     "title": "Government Approvals & Municipality Services",
-    "category": "PRO & Government Services",
+    "category": "PRO Services",
     "url": "/pro-government-services/#government-approvals",
     "excerpt": "Coordinated submissions and active follow-up with relevant UAE ministries, departments, and municipal bodies.",
-    "keywords": "Government transactions and regulatory approval applications Municipality services, permits, and routine municipal submissions External department clearances where required by a company's licensed activity Ongoing status tracking and personal follow-up on pending applications license renewal visa cancellation attestation mofa poa translation customs municipality transport pro"
+    "keywords": "Government transactions and regulatory approval applications Municipality services, permits, and routine municipal submissions External department clearances where required by a company's licensed activity Ongoing status tracking and personal follow-up on pending applications"
   },
   {
     "title": "Visa & Immigration Follow-Up",
-    "category": "PRO & Government Services",
+    "category": "PRO Services",
     "url": "/pro-government-services/#visa-immigration",
     "excerpt": "Structured administrative coordination for company-sponsored residency and immigration procedures, where offered and authorized.",
-    "keywords": "Investor, partner, and employee visa application coordination Visa renewals, status amendments, and cancellations Establishment card and immigration file administration Scheduling guidance and document checklists for required steps license renewal visa cancellation attestation mofa poa translation customs municipality transport pro"
+    "keywords": "Investor, partner, and employee visa application coordination Visa renewals, status amendments, and cancellations Establishment card and immigration file administration Scheduling guidance and document checklists for required steps"
   },
   {
     "title": "Attestation, Notarization & Translation",
-    "category": "PRO & Government Services",
+    "category": "PRO Services",
     "url": "/pro-government-services/#attestation-translation",
     "excerpt": "Preparation and coordination of commercial and supporting documents for official acceptance in the UAE.",
-    "keywords": "Document attestation coordination with relevant authorities Notarization coordination and powers of attorney preparation support Legal translation for official and government submissions General business translation between English and Arabic license renewal visa cancellation attestation mofa poa translation customs municipality transport pro"
+    "keywords": "Document attestation coordination with relevant authorities Notarization coordination and powers of attorney preparation support Legal translation for official and government submissions General business translation between English and Arabic"
   },
   {
     "title": "Customs, Transport & Routine Corporate Administration",
-    "category": "PRO & Government Services",
+    "category": "PRO Services",
     "url": "/pro-government-services/#customs-transport-admin",
     "excerpt": "Day-to-day government-related operational support that keeps UAE businesses running without administrative bottlenecks.",
-    "keywords": "Customs-related services, including import/export code coordination Transport-related government services for corporate vehicles and fleet requirements Postal and routine administrative services, including corporate P.O. Box administration Other ordinary company support and government-related transactions in the UAE license renewal visa cancellation attestation mofa poa translation customs municipality transport pro"
+    "keywords": "Customs-related services, including import/export code coordination Transport-related government services for corporate vehicles and fleet requirements Postal and routine administrative services, including corporate P.O. Box administration Other ordinary company support and government-related transactions in the UAE"
   },
   {
-    "title": "Corporate Bank Account Assistance",
+    "title": "Additional Corporate Support (Banking, Product Registration & Customs)",
     "category": "Corporate Support",
-    "url": "/corporate-support/#corporate-bank-assistance",
-    "excerpt": "Practical preparation for UAE corporate banking applications, including documentation readiness and bank introduction coordination.",
-    "keywords": "Opening a corporate bank account in the UAE involves independent compliance and KYC review by each bank. WORKZONE helps you organize your corporate documents and prepare for bank meetings. Account approval and timelines remain solely at the discretion of the banking institution. corporate bank account product registration customs code import export"
-  },
-  {
-    "title": "Product Registration Support",
-    "category": "Corporate Support",
-    "url": "/corporate-support/#product-registration",
-    "excerpt": "Administrative coordination for businesses preparing products for import, export, or local distribution in compliance with UAE regulatory frameworks.",
-    "keywords": "WORKZONE assists with compiling submission documentation and following up on product registration applications with the relevant UAE authorities. Final assessment and approval remain solely with the competent authority. corporate bank account product registration customs code import export"
-  },
-  {
-    "title": "Trade & Customs Code Coordination",
-    "category": "Corporate Support",
-    "url": "/corporate-support/#customs-trade-support",
-    "excerpt": "Support for trading companies requiring customs registration and related commercial documentation in the UAE.",
-    "keywords": "We coordinate customs registration applications, renewals, and related administrative filings so trading companies can manage their import and export documentation cleanly. corporate bank account product registration customs code import export"
+    "url": "/corporate-support/",
+    "excerpt": "Corporate bank account documentation readiness, product registration filings, and customs code coordination.",
+    "keywords": "bank account opening kyc product registration municipality customs code import export"
   },
   {
     "title": "About WORKZONE Corporate Services Provider – L.L.C.",
     "category": "Company",
     "url": "/about/",
-    "excerpt": "UAE corporate services provider with 18+ years of experience in PRO & government services and channel partner of several UAE free zones.",
-    "keywords": "about workzone experience uae corporate services provider personal representative"
+    "excerpt": "Independent private corporate services provider in the UAE with 18+ years of PRO experience.",
+    "keywords": "about workzone experience channel partner independent provider"
   },
   {
-    "title": "Contact WORKZONE",
+    "title": "Contact WORKZONE & Book a Consultation",
     "category": "Contact",
     "url": "/contact/",
-    "excerpt": "Call or WhatsApp +971 50 390 4187, email info@workzone.ae, or submit a brief service enquiry.",
-    "keywords": "phone whatsapp email inquiry enquiry consultation contact call"
-  },
-  {
-    "title": "Privacy & Cookie Policy",
-    "category": "Legal & Privacy",
-    "url": "/privacy-policy/",
-    "excerpt": "How workzone.ae handles enquiry data, zero non-essential cookies by default, and optional consent-gated analytics.",
-    "keywords": "privacy policy cookies consent gdpr pdpl analytics data protection"
-  },
-  {
-    "title": "How do I decide between a UAE Mainland company and a Free Zone company?",
-    "category": "FAQ — Company Formation",
-    "url": "/faq/#faq-mainland-vs-freezone",
-    "excerpt": "The right structure depends on your business activity, where your clients are located, whether you need physical office or retail space in the local UAE market, and your visa or operational plans. During an initial consultation, WORKZONE reviews your goals and explains the practical differences so you can choose a suitable jurisdiction.",
-    "keywords": "Company Formation How do I decide between a UAE Mainland company and a Free Zone company? The right structure depends on your business activity, where your clients are located, whether you need physical office or retail space in the local UAE market, and your visa or operational plans. During an initial consultation, WORKZONE reviews your goals and explains the practical differences so you can choose a suitable jurisdiction."
-  },
-  {
-    "title": "Does WORKZONE work with UAE free zones directly?",
-    "category": "FAQ — Company Formation",
-    "url": "/faq/#faq-freezone-channel-partner",
-    "excerpt": "Yes. WORKZONE is a channel partner of several UAE free zones. Because each free zone has its own permitted activities, facility rules, and fee structures, we discuss your planned business activity first and guide you through the relevant options.",
-    "keywords": "Company Formation Does WORKZONE work with UAE free zones directly? Yes. WORKZONE is a channel partner of several UAE free zones. Because each free zone has its own permitted activities, facility rules, and fee structures, we discuss your planned business activity first and guide you through the relevant options."
-  },
-  {
-    "title": "Can WORKZONE guarantee license approval or a fixed government turnaround time?",
-    "category": "FAQ — Company Formation",
-    "url": "/faq/#faq-approvals-timelines",
-    "excerpt": "No. Trade licenses, visas, regulatory permits, and bank accounts are issued solely by the competent UAE authorities or financial institutions, each with its own review process. WORKZONE focuses on accurate preparation, prompt submission, and personal follow-up to help avoid preventable administrative delays.",
-    "keywords": "Company Formation Can WORKZONE guarantee license approval or a fixed government turnaround time? No. Trade licenses, visas, regulatory permits, and bank accounts are issued solely by the competent UAE authorities or financial institutions, each with its own review process. WORKZONE focuses on accurate preparation, prompt submission, and personal follow-up to help avoid preventable administrative delays."
-  },
-  {
-    "title": "What does it mean that WORKZONE acts as our company's personal representative?",
-    "category": "FAQ — PRO & Government Services",
-    "url": "/faq/#faq-pro-representative",
-    "excerpt": "Subject to the required client authorization, WORKZONE handles the administrative preparation, submission, and personal follow-up for your company's government-related transactions in the UAE. With more than 18 years of experience in this field, we keep you informed at each step while you focus on running your business. WORKZONE is an independent corporate services provider and is not a government entity.",
-    "keywords": "PRO & Government Services What does it mean that WORKZONE acts as our company's personal representative? Subject to the required client authorization, WORKZONE handles the administrative preparation, submission, and personal follow-up for your company's government-related transactions in the UAE. With more than 18 years of experience in this field, we keep you informed at each step while you focus on running your business. WORKZONE is an independent corporate services provider and is not a government entity."
-  },
-  {
-    "title": "Which government and administrative transactions can WORKZONE assist with?",
-    "category": "FAQ — PRO & Government Services",
-    "url": "/faq/#faq-pro-scope",
-    "excerpt": "Depending on your company's jurisdiction and required authorizations, WORKZONE supports new applications, renewals, cancellations, and amendments; government approvals and municipality services; visa and immigration-related follow-up where offered and authorized; document attestation, notarization coordination, and powers of attorney; legal and general translation; customs and transport-related government services; postal and routine administrative services; and other ordinary UAE company support.",
-    "keywords": "PRO & Government Services Which government and administrative transactions can WORKZONE assist with? Depending on your company's jurisdiction and required authorizations, WORKZONE supports new applications, renewals, cancellations, and amendments; government approvals and municipality services; visa and immigration-related follow-up where offered and authorized; document attestation, notarization coordination, and powers of attorney; legal and general translation; customs and transport-related government services; postal and routine administrative services; and other ordinary UAE company support."
-  },
-  {
-    "title": "Can I use WORKZONE for PRO services even if another provider formed my company?",
-    "category": "FAQ — PRO & Government Services",
-    "url": "/faq/#faq-existing-companies",
-    "excerpt": "Yes. You do not need to have formed your company through WORKZONE to use our PRO and government services. Once we confirm the scope of your request and receive the necessary authorization and documents, we can coordinate renewals, amendments, attestations, and ongoing administrative transactions.",
-    "keywords": "PRO & Government Services Can I use WORKZONE for PRO services even if another provider formed my company? Yes. You do not need to have formed your company through WORKZONE to use our PRO and government services. Once we confirm the scope of your request and receive the necessary authorization and documents, we can coordinate renewals, amendments, attestations, and ongoing administrative transactions."
-  },
-  {
-    "title": "Does WORKZONE assist with UAE corporate bank accounts?",
-    "category": "FAQ — Corporate Support",
-    "url": "/faq/#faq-bank-account",
-    "excerpt": "WORKZONE provides corporate bank account assistance by helping you prepare required company documentation and guiding you through application readiness. Every bank conducts its own independent compliance and KYC review, so account opening and timelines remain strictly subject to the bank's approval.",
-    "keywords": "Corporate Support Does WORKZONE assist with UAE corporate bank accounts? WORKZONE provides corporate bank account assistance by helping you prepare required company documentation and guiding you through application readiness. Every bank conducts its own independent compliance and KYC review, so account opening and timelines remain strictly subject to the bank's approval."
-  },
-  {
-    "title": "Where does WORKZONE provide services?",
-    "category": "FAQ — General",
-    "url": "/faq/#faq-service-area",
-    "excerpt": "WORKZONE Corporate Services Provider – L.L.C. serves clients exclusively for business setup, PRO, and corporate support needs in the United Arab Emirates.",
-    "keywords": "General Where does WORKZONE provide services? WORKZONE Corporate Services Provider – L.L.C. serves clients exclusively for business setup, PRO, and corporate support needs in the United Arab Emirates."
-  },
-  {
-    "title": "How can I contact WORKZONE to discuss my requirements?",
-    "category": "FAQ — General",
-    "url": "/faq/#faq-how-to-contact",
-    "excerpt": "You can call or message us on WhatsApp at +971 50 390 4187, email info@workzone.ae, or submit a brief inquiry through our Contact page. Please avoid sharing sensitive personal documents or passport numbers in the initial website form.",
-    "keywords": "General How can I contact WORKZONE to discuss my requirements? You can call or message us on WhatsApp at +971 50 390 4187, email info@workzone.ae, or submit a brief inquiry through our Contact page. Please avoid sharing sensitive personal documents or passport numbers in the initial website form."
+    "excerpt": "Call or WhatsApp +971 50 390 4187, email info@workzone.ae, or submit a consultation request.",
+    "keywords": "contact phone whatsapp email instagram consultation enquiry"
   }
 ]

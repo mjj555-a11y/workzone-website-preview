@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WORKZONE Website — Interactions, Base-Path Search & Consent Manager
+   WORKZONE Website — Navigation, Search, Comparison Tabs & Form Handling
    ========================================================================== */
 
 (function () {
@@ -11,7 +11,14 @@
   var gaLoaded = false;
 
   function withBase(path) {
-    if (!path || path.indexOf('http://') === 0 || path.indexOf('https://') === 0 || path.indexOf('tel:') === 0 || path.indexOf('mailto:') === 0) {
+    if (
+      !path ||
+      path.indexOf('http://') === 0 ||
+      path.indexOf('https://') === 0 ||
+      path.indexOf('tel:') === 0 ||
+      path.indexOf('mailto:') === 0 ||
+      path.charAt(0) === '#'
+    ) {
       return path;
     }
     if (BASE_PATH && path.indexOf(BASE_PATH + '/') === 0) return path;
@@ -68,9 +75,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     1. Optional Cookie Consent Bar (Active ONLY when owner configures GA4)
-     ------------------------------------------------------------------------ */
+  /* 1. Optional Cookie Consent Bar (Active ONLY when GA4_MEASUREMENT_ID is set) */
   function initCookieConsent() {
     var gaId = window.__WZ_GA4_ID__;
     var bar = document.getElementById('cookie-consent-bar');
@@ -122,9 +127,7 @@
 
   initCookieConsent();
 
-  /* ------------------------------------------------------------------------
-     2. Interactive Mobile Mainland vs Free Zone Tabs & FAQ Category Filters
-     ------------------------------------------------------------------------ */
+  /* 2. Mobile Jurisdiction Comparison Tabs */
   document.querySelectorAll('[data-compare-tabs]').forEach(function (wrap) {
     wrap.addEventListener('click', function (e) {
       var tab = e.target.closest('[data-compare-tab]');
@@ -140,50 +143,47 @@
     });
   });
 
-  document.querySelectorAll('[data-faq-filters]').forEach(function (bar) {
-    bar.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-faq-filter]');
-      if (!btn) return;
-      var cat = btn.getAttribute('data-faq-filter');
-      bar.querySelectorAll('[data-faq-filter]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      document.querySelectorAll('[data-faq-group]').forEach(function (grp) {
-        grp.hidden = cat !== 'all' && grp.getAttribute('data-faq-group') !== cat;
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Contact Link Event Tracking
-     ------------------------------------------------------------------------ */
+  /* 3. Contact & Social Link Analytics Hook */
   document.addEventListener('click', function (e) {
     var link = e.target.closest('a[data-track]');
     if (!link) return;
     trackEvent(link.getAttribute('data-track'), {
-      event_category: 'contact',
+      event_category: 'engagement',
       link_location: link.getAttribute('data-location') || 'page'
     });
   });
 
-  /* ------------------------------------------------------------------------
-     4. Accessible Desktop Dropdown & Mobile Drawer
-     ------------------------------------------------------------------------ */
+  /* 4. Accessible Grouped Desktop Dropdowns & Mobile Drawer */
+  function closeAllDropdowns() {
+    document.querySelectorAll('.site-nav__item.is-open').forEach(function (item) {
+      item.classList.remove('is-open');
+      var btn = item.querySelector('.site-nav__caret');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   document.querySelectorAll('.site-nav__caret').forEach(function (btn) {
     var item = btn.closest('.site-nav__item');
-    btn.addEventListener('click', function () {
-      var isOpen = item.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(isOpen));
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = item.classList.contains('is-open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.querySelectorAll('.site-nav__dropdown a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      closeAllDropdowns();
     });
   });
 
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.site-nav__item')) {
-      document.querySelectorAll('.site-nav__item.is-open').forEach(function (item) {
-        item.classList.remove('is-open');
-        var btn = item.querySelector('.site-nav__caret');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
+      closeAllDropdowns();
     }
   });
 
@@ -195,11 +195,16 @@
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       mobileDrawer.classList.toggle('is-open', !expanded);
     });
+
+    mobileDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileDrawer.classList.remove('is-open');
+      });
+    });
   }
 
-  /* ------------------------------------------------------------------------
-     5. Synonym-Aware On-Site Search Modal (Works Under Any Base Path)
-     ------------------------------------------------------------------------ */
+  /* 5. Synonym-Aware Service Search Modal */
   var searchModal = document.getElementById('search-modal');
   var searchInput = document.getElementById('site-search-input');
   var searchResultsEl = document.getElementById('site-search-results');
@@ -211,25 +216,24 @@
 
   var SYNONYMS = {
     pro: ['government', 'representative', 'liaison', 'transactions', 'approvals'],
-    renewal: ['renew', 'renewals', 'license'],
+    renewal: ['renew', 'renewals', 'license', 'amendment'],
     cancellation: ['cancel', 'cancellations', 'close', 'liquidation'],
-    visa: ['immigration', 'residency', 'employee', 'investor', 'dependent'],
+    visa: ['immigration', 'residency', 'employee', 'investor', 'dependent', 'establishment'],
     attestation: ['mofa', 'legalization', 'notarization', 'notary', 'poa', 'power of attorney'],
     poa: ['power of attorney', 'notarization', 'attestation'],
     freezone: ['free zone', 'channel partner'],
     mainland: ['ded', 'local market', 'economic department', 'trade license'],
-    bank: ['banking', 'account', 'corporate bank'],
+    bank: ['banking', 'account', 'corporate bank', 'kyc'],
     customs: ['import', 'export', 'customs code', 'trading'],
+    vehicle: ['rta', 'transport', 'fleet', 'registration'],
     translation: ['arabic', 'english', 'legal translation']
   };
 
   function expandTerms(rawQuery) {
     var base = rawQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    var expanded = [];
-    base.forEach(function (term) {
-      expanded.push([term].concat(SYNONYMS[term] || []));
+    return base.map(function (term) {
+      return [term].concat(SYNONYMS[term] || []);
     });
-    return expanded;
   }
 
   function loadSearchIndex() {
@@ -298,7 +302,7 @@
           );
         })
         .join('');
-      if (searchLiveEl) searchLiveEl.textContent = 'Showing ' + featured.length + ' popular pages.';
+      if (searchLiveEl) searchLiveEl.textContent = 'Showing ' + featured.length + ' core pages.';
       return;
     }
 
@@ -340,11 +344,13 @@
 
     if (scored.length === 0) {
       searchResultsEl.innerHTML =
-        '<div style="padding:18px 14px;color:#344759;font-size:0.92rem;">' +
-        'No matching service or FAQ found for "<strong>' +
+        '<div style="padding:18px 14px;color:#294056;font-size:0.92rem;">' +
+        'No matching service found for "<strong>' +
         escapeHtml(trimmed) +
         '</strong>". Try <em>mainland</em>, <em>free zone</em>, <em>license renewal</em>, <em>visa</em>, or <em>attestation</em>, or ' +
-        '<a href="' + escapeHtml(withBase('/contact/')) + '">contact WORKZONE directly</a> / call <a href="tel:+971503904187">+971 50 390 4187</a>.' +
+        '<a href="' +
+        escapeHtml(withBase('/contact/')) +
+        '">contact WORKZONE directly</a>.' +
         '</div>';
       if (searchLiveEl) searchLiveEl.textContent = 'No results found for ' + trimmed;
       return;
@@ -406,7 +412,9 @@
 
   if (searchModal) {
     searchModal.addEventListener('click', function (e) {
-      if (e.target === searchModal) closeSearch();
+      if (e.target === searchModal || e.target.closest('.search-result')) {
+        closeSearch();
+      }
     });
   }
 
@@ -433,6 +441,7 @@
         var activeEl = searchResultsEl.querySelectorAll('.search-result')[activeIdx];
         if (activeEl) {
           e.preventDefault();
+          closeSearch();
           window.location.href = activeEl.getAttribute('href');
         }
       }
@@ -445,17 +454,11 @@
       openSearch();
     } else if (e.key === 'Escape') {
       closeSearch();
-      document.querySelectorAll('.site-nav__item.is-open').forEach(function (item) {
-        item.classList.remove('is-open');
-        var btn = item.querySelector('.site-nav__caret');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
+      closeAllDropdowns();
     }
   });
 
-  /* ------------------------------------------------------------------------
-     6. Inquiry Form Validation & Honest Delivery Handling
-     ------------------------------------------------------------------------ */
+  /* 6. Consultation & Enquiry Form Validation + Honest Delivery */
   var forms = document.querySelectorAll('form[data-inquiry-form]');
   if (forms.length > 0) {
     var params = new URLSearchParams(window.location.search);
@@ -517,9 +520,9 @@
 
         if (IS_STATIC_PREVIEW) {
           if (statusEl) {
-            statusEl.className = 'form-status is-error';
+            statusEl.className = 'form-status is-preview';
             statusEl.textContent =
-              'Preview Mode: Validation passed, but this static GitHub Pages preview does not transmit live emails. For direct inquiries, call or WhatsApp +971 50 390 4187 or email info@workzone.ae.';
+              'Preview Notice: Form validation passed. Because this online preview is hosted statically prior to Cloud Run launch, live email dispatch is paused — please call or WhatsApp +971 50 390 4187 or email info@workzone.ae directly.';
           }
           return;
         }
@@ -527,7 +530,7 @@
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.dataset.originalText = submitBtn.textContent;
-          submitBtn.textContent = 'Sending inquiry...';
+          submitBtn.textContent = 'Sending enquiry...';
         }
         if (statusEl) {
           statusEl.className = 'form-status';
@@ -561,7 +564,7 @@
                 statusEl.className = 'form-status is-error';
                 statusEl.textContent =
                   (result.data && result.data.error) ||
-                  'Your inquiry could not be delivered right now. Please call or WhatsApp +971 50 390 4187 or email info@workzone.ae.';
+                  'Your enquiry could not be delivered right now. Please call or WhatsApp +971 50 390 4187 or email info@workzone.ae.';
               }
             }
           })
@@ -569,13 +572,13 @@
             if (statusEl) {
               statusEl.className = 'form-status is-error';
               statusEl.textContent =
-                'Connection error while submitting your inquiry. Please call or WhatsApp +971 50 390 4187 or email info@workzone.ae.';
+                'Connection error while submitting your enquiry. Please call or WhatsApp +971 50 390 4187 or email info@workzone.ae.';
             }
           })
           .finally(function () {
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.textContent = submitBtn.dataset.originalText || 'Send Inquiry';
+              submitBtn.textContent = submitBtn.dataset.originalText || 'Send Enquiry';
             }
           });
       });
