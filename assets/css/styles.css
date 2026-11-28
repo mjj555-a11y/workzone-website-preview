@@ -694,111 +694,118 @@ textarea {
   }
 }
 
-/* 5. Homepage First-Screen Hero & Bridging Trust Strip */
+/* 5. Homepage Full-Width Panoramic UAE Skyline Hero & Bridging Trust Strip */
 .wz-hero {
   position: relative;
-  background: linear-gradient(128deg, var(--wz-navy-darkest) 0%, var(--wz-navy-deep) 52%, var(--wz-navy) 100%);
+  min-height: clamp(540px, 68vh, 660px);
+  display: flex;
+  align-items: center;
+  background-color: var(--wz-navy-darkest);
   color: var(--ink-on-navy);
-  padding-top: clamp(52px, 6vw, 84px);
-  padding-bottom: clamp(76px, 8vw, 112px);
+  padding-top: clamp(64px, 7vw, 102px);
+  padding-bottom: clamp(92px, 9vw, 134px);
   overflow: hidden;
 }
 
-.wz-hero::after {
-  content: '';
+.wz-hero__bg {
   position: absolute;
-  top: -20%;
-  right: -8%;
-  width: 52%;
-  height: 140%;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 68%);
+  inset: 0;
+  z-index: 0;
+}
+
+.wz-hero__bg picture,
+.wz-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+
+.wz-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    96deg,
+    rgba(1, 20, 38, 0.94) 0%,
+    rgba(2, 34, 64, 0.86) 38%,
+    rgba(2, 43, 77, 0.54) 64%,
+    rgba(2, 43, 77, 0.16) 100%
+  );
   pointer-events: none;
 }
 
-.wz-hero__grid {
+.wz-hero__inner {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  align-items: center;
-  gap: clamp(32px, 4.5vw, 60px);
+  z-index: 2;
+  width: 100%;
+}
+
+.wz-hero__content {
+  max-width: 660px;
 }
 
 .wz-hero__title {
   color: var(--bg-white);
+  font-size: clamp(2.25rem, 3.8vw, 3.45rem);
+  line-height: 1.1;
   margin-bottom: 18px;
+  text-shadow: 0 2px 18px rgba(1, 18, 34, 0.35);
 }
 
 .wz-hero__lead {
-  font-size: clamp(1.04rem, 1.25vw, 1.16rem);
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
   line-height: 1.65;
-  color: var(--ink-on-navy-muted);
-  max-width: 60ch;
-  margin-bottom: 28px;
+  color: #E2EEF9;
+  max-width: 56ch;
+  margin-bottom: 30px;
 }
 
 .wz-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .wz-hero__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
+  gap: 10px 20px;
   padding-top: 18px;
-  border-top: 1px solid var(--border-on-navy);
-  font-size: 0.88rem;
-  color: var(--ink-on-navy-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.91rem;
+  color: #D9E8F6;
 }
 
 .wz-hero__meta a {
   color: var(--bg-white);
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .wz-hero__meta a:hover {
-  text-decoration: underline;
+  color: #9CC9F0;
 }
 
-.wz-hero__media {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-lg);
-  padding: 10px;
-  box-shadow: 0 26px 60px rgba(0, 12, 26, 0.34);
-}
-
-.wz-hero__photo-wrap {
-  border-radius: calc(var(--radius-lg) - 6px);
-  overflow: hidden;
-  aspect-ratio: 3 / 2;
-  background-color: var(--wz-navy-deep);
-}
-
-.wz-hero__photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wz-hero__caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 10px 4px;
-  font-size: 0.84rem;
-  color: var(--ink-on-navy-muted);
-}
-
-.wz-hero__caption strong {
-  color: var(--bg-white);
-  font-weight: 700;
+@media (max-width: 860px) {
+  .wz-hero {
+    min-height: 500px;
+  }
+  .wz-hero__bg img {
+    object-position: 75% center;
+  }
+  .wz-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(1, 20, 38, 0.88) 0%,
+      rgba(2, 34, 64, 0.82) 60%,
+      rgba(2, 43, 77, 0.72) 100%
+    );
+  }
 }
 
 /* Bridging Trust Strip */

@@ -555,7 +555,7 @@
           if (statusEl) {
             statusEl.className = 'form-status is-preview';
             statusEl.textContent =
-              'Preview Notice: Form validation passed. Because this static GitHub Pages preview has no backend mail server, live dispatch is paused — call or WhatsApp +971 50 390 4187 or email info@workzone.ae directly.';
+              'Preview Notice: Form validation passed. Because this static GitHub Pages preview has no backend mail server, live email delivery is paused. Please call or WhatsApp +971 50 390 4187 or email info@workzone.ae directly.';
           }
           return;
         }
