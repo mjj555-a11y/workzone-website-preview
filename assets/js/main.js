@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WORKZONE Website — Navigation, Search, Comparison Tabs & Form Handling
+   WORKZONE Website — Navigation, Search, Insights Filters & 3-Category Consent
    ========================================================================== */
 
 (function () {
@@ -7,7 +7,7 @@
 
   var BASE_PATH = (window.__WZ_BASE_PATH__ || '').replace(/\/+$/, '');
   var IS_STATIC_PREVIEW = Boolean(window.__WZ_STATIC_PREVIEW__);
-  var CONSENT_KEY = 'wz_cookie_consent_v1';
+  var CONSENT_KEY = 'wz_cookie_consent_v2';
   var gaLoaded = false;
 
   function withBase(path) {
@@ -34,19 +34,19 @@
     }
   }
 
-  function saveConsent(analyticsAllowed) {
+  function saveConsent(analyticsAllowed, marketingAllowed) {
+    var record = {
+      necessary: true,
+      analytics: Boolean(analyticsAllowed),
+      marketing: Boolean(marketingAllowed),
+      updatedAt: new Date().toISOString()
+    };
     try {
-      window.localStorage.setItem(
-        CONSENT_KEY,
-        JSON.stringify({
-          necessary: true,
-          analytics: Boolean(analyticsAllowed),
-          updatedAt: new Date().toISOString()
-        })
-      );
+      window.localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
     } catch (_e) {
       /* storage unavailable */
     }
+    return record;
   }
 
   function loadGa4IfConsented() {
@@ -75,50 +75,63 @@
     }
   }
 
-  /* 1. Optional Cookie Consent Bar (Active ONLY when GA4_MEASUREMENT_ID is set) */
+  /* 1. 3-Category Cookie Preferences (Necessary, Analytics, Marketing)
+        Always accessible via Footer "Cookie Preferences".
+        Never blocks first-screen content unless optional tracking is configured. */
   function initCookieConsent() {
-    var gaId = window.__WZ_GA4_ID__;
     var bar = document.getElementById('cookie-consent-bar');
     var reopenBtn = document.getElementById('cookie-prefs-reopen');
-    if (!gaId || !bar) return;
-
-    if (reopenBtn) reopenBtn.hidden = false;
+    if (!bar) return;
 
     var prefsPanel = document.getElementById('cookie-prefs-panel');
     var analyticsCheckbox = document.getElementById('cookie-analytics-toggle');
+    var marketingCheckbox = document.getElementById('cookie-marketing-toggle');
+    var statusEl = document.getElementById('cookie-status-msg');
     var existing = getStoredConsent();
+    var hasOptionalTracking = Boolean(window.__WZ_GA4_ID__ || window.__WZ_MARKETING_TAG__);
 
     if (existing) {
       if (analyticsCheckbox) analyticsCheckbox.checked = Boolean(existing.analytics);
+      if (marketingCheckbox) marketingCheckbox.checked = Boolean(existing.marketing);
       loadGa4IfConsented();
-    } else {
+    } else if (hasOptionalTracking) {
       bar.classList.add('is-open');
     }
 
     bar.addEventListener('click', function (e) {
       if (e.target.closest('[data-cookie-accept]')) {
-        saveConsent(true);
+        saveConsent(true, true);
         if (analyticsCheckbox) analyticsCheckbox.checked = true;
+        if (marketingCheckbox) marketingCheckbox.checked = true;
         bar.classList.remove('is-open');
         loadGa4IfConsented();
       } else if (e.target.closest('[data-cookie-reject]')) {
-        saveConsent(false);
+        saveConsent(false, false);
         if (analyticsCheckbox) analyticsCheckbox.checked = false;
+        if (marketingCheckbox) marketingCheckbox.checked = false;
         bar.classList.remove('is-open');
       } else if (e.target.closest('[data-cookie-manage]')) {
         if (prefsPanel) prefsPanel.classList.toggle('is-open');
       } else if (e.target.closest('[data-cookie-save]')) {
-        var allow = analyticsCheckbox ? analyticsCheckbox.checked : false;
-        saveConsent(allow);
+        var allowAnalytics = analyticsCheckbox ? analyticsCheckbox.checked : false;
+        var allowMarketing = marketingCheckbox ? marketingCheckbox.checked : false;
+        saveConsent(allowAnalytics, allowMarketing);
+        if (statusEl) statusEl.textContent = 'Preferences saved.';
+        setTimeout(function () {
+          bar.classList.remove('is-open');
+          if (statusEl) statusEl.textContent = '';
+        }, 500);
+        if (allowAnalytics) loadGa4IfConsented();
+      } else if (e.target.closest('[data-cookie-close]')) {
         bar.classList.remove('is-open');
-        if (allow) loadGa4IfConsented();
       }
     });
 
     if (reopenBtn) {
       reopenBtn.addEventListener('click', function () {
         var curr = getStoredConsent();
-        if (analyticsCheckbox && curr) analyticsCheckbox.checked = Boolean(curr.analytics);
+        if (analyticsCheckbox) analyticsCheckbox.checked = Boolean(curr && curr.analytics);
+        if (marketingCheckbox) marketingCheckbox.checked = Boolean(curr && curr.marketing);
         bar.classList.add('is-open');
         if (prefsPanel) prefsPanel.classList.add('is-open');
       });
@@ -127,7 +140,7 @@
 
   initCookieConsent();
 
-  /* 2. Mobile Jurisdiction Comparison Tabs */
+  /* 2. Mobile Jurisdiction Comparison Tabs & Insights Category Filters */
   document.querySelectorAll('[data-compare-tabs]').forEach(function (wrap) {
     wrap.addEventListener('click', function (e) {
       var tab = e.target.closest('[data-compare-tab]');
@@ -139,6 +152,20 @@
       var container = wrap.parentElement;
       container.querySelectorAll('[data-compare-panel]').forEach(function (panel) {
         panel.classList.toggle('is-active', panel.getAttribute('data-compare-panel') === target);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-insights-filters]').forEach(function (bar) {
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-category-filter]');
+      if (!btn) return;
+      var cat = btn.getAttribute('data-category-filter');
+      bar.querySelectorAll('[data-category-filter]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      document.querySelectorAll('[data-article-category]').forEach(function (card) {
+        card.hidden = cat !== 'all' && card.getAttribute('data-article-category') !== cat;
       });
     });
   });
@@ -204,7 +231,7 @@
     });
   }
 
-  /* 5. Synonym-Aware Service Search Modal */
+  /* 5. Synonym-Aware Service & Insights Search Modal */
   var searchModal = document.getElementById('search-modal');
   var searchInput = document.getElementById('site-search-input');
   var searchResultsEl = document.getElementById('site-search-results');
@@ -216,17 +243,19 @@
 
   var SYNONYMS = {
     pro: ['government', 'representative', 'liaison', 'transactions', 'approvals'],
-    renewal: ['renew', 'renewals', 'license', 'amendment'],
+    renewal: ['renew', 'renewals', 'licence', 'license', 'amendment'],
     cancellation: ['cancel', 'cancellations', 'close', 'liquidation'],
     visa: ['immigration', 'residency', 'employee', 'investor', 'dependent', 'establishment'],
     attestation: ['mofa', 'legalization', 'notarization', 'notary', 'poa', 'power of attorney'],
     poa: ['power of attorney', 'notarization', 'attestation'],
     freezone: ['free zone', 'channel partner'],
-    mainland: ['ded', 'local market', 'economic department', 'trade license'],
+    mainland: ['ded', 'det', 'added', 'local market', 'economic department', 'trade licence'],
     bank: ['banking', 'account', 'corporate bank', 'kyc'],
     customs: ['import', 'export', 'customs code', 'trading'],
     vehicle: ['rta', 'transport', 'fleet', 'registration'],
-    translation: ['arabic', 'english', 'legal translation']
+    courier: ['postal', 'delivery', 'collection', 'p.o. box'],
+    translation: ['arabic', 'english', 'legal translation', 'certified'],
+    blog: ['insights', 'articles', 'guides']
   };
 
   function expandTerms(rawQuery) {
@@ -345,9 +374,9 @@
     if (scored.length === 0) {
       searchResultsEl.innerHTML =
         '<div style="padding:18px 14px;color:#294056;font-size:0.92rem;">' +
-        'No matching service found for "<strong>' +
+        'No matching service or article found for "<strong>' +
         escapeHtml(trimmed) +
-        '</strong>". Try <em>mainland</em>, <em>free zone</em>, <em>license renewal</em>, <em>visa</em>, or <em>attestation</em>, or ' +
+        '</strong>". Try <em>mainland</em>, <em>free zone</em>, <em>renewal</em>, <em>visa</em>, or <em>translation</em>, or ' +
         '<a href="' +
         escapeHtml(withBase('/contact/')) +
         '">contact WORKZONE directly</a>.' +
@@ -455,6 +484,10 @@
     } else if (e.key === 'Escape') {
       closeSearch();
       closeAllDropdowns();
+      var cookieBar = document.getElementById('cookie-consent-bar');
+      if (cookieBar && cookieBar.classList.contains('is-open')) {
+        cookieBar.classList.remove('is-open');
+      }
     }
   });
 
@@ -522,7 +555,7 @@
           if (statusEl) {
             statusEl.className = 'form-status is-preview';
             statusEl.textContent =
-              'Preview Notice: Form validation passed. Because this online preview is hosted statically prior to Cloud Run launch, live email dispatch is paused — please call or WhatsApp +971 50 390 4187 or email info@workzone.ae directly.';
+              'Preview Notice: Form validation passed. Because this static GitHub Pages preview has no backend mail server, live dispatch is paused — call or WhatsApp +971 50 390 4187 or email info@workzone.ae directly.';
           }
           return;
         }
